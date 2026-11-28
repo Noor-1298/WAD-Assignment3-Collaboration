@@ -87,8 +87,8 @@ function createSidebar(){
     const nav=document.createElement("nav");
     const links=[
         {name:"Dashboard", url: "dashboard.html"}, {name:"My Products", url: "My products.html"}, 
-        {name:"Upload Documents", url: "upload-documents.html"}, {name:"Search and Filter", url: "search and filter.html"},
-        {name:"Reminders", url: "reminders.html"}, {name:"Profile", url: "profile.html"}   
+        {name:"Upload Documents", url: "UploadDocuments.html"}, {name:"Search and Filter", url: "search and filter.html"},
+        {name:"Reminders", url: "Reminders.html"}, {name:"Profile", url: "profile.html"}   
     ];
     links.forEach(function(item){
         const link=document.createElement("a");
