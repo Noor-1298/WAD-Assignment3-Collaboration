@@ -9,56 +9,10 @@
     <link rel="stylesheet" href="../CSS/Colouring.css">
 </head>
 <body id="textColorBody">
-    <header class="top-header">
-
-    <a href="dashboard.html" class="brand">
-        <img src="../images/logo image.jpeg" alt="Logo" class="logo-image">
-        <span id="textColor">AI Warranty Tracker</span>
-    </a>
-
-    <form class="top-search" action="#" method="get">
-        <input
-            type="search"
-            id="search"
-            name="search"
-            placeholder="Search products or documents..."
-            aria-label="Search products or documents">
-
-        <button type="submit" id="textColor">Search</button>
-    </form>
-
-    <div class="user-area">
-
-        <a href="Reminders.html" class="user-link">
-            <img src="../images/notification.png"
-                 alt="Notifications"
-                 class="header-icon">
-            <span id="textColor">Notifications</span>
-        </a>
-
-        <a href="index.html" class="user-link">
-            <img src="../images/profile.png"
-                 alt="User profile"
-                 class="header-icon">
-            <span class="user-name" id="textColor">Profile</span>
-        </a>
-
-    </div>
-
-</header>
+    <div id="header-container"></div>
 
     <div class="layout">
-        <aside class="sidebar">
-            <nav>
-                <a href="dashboard.html" id="textColor">Dashboard</a>
-                <a href="products.html" class="active" id="textColor">My Products</a>
-                <a href="uploadDocument.html" id="textColor">Upload Documents</a>
-                <a href="search and filter.html" id="textColor">Search and Filters</a>
-                <a href="Reminders.html" id="textColor">Reminders</a>
-                <a href="index.html" id="textColor">Profile</a>
-            </nav>
-            <a href="index.html" class="logout" id="textColor">Logout</a>
-        </aside>
+        <div id="sidebar-container"></div>
         <main class="main-content" id="textColorBody">
             <section class="page-heading">
                 <h1>My Products</h1>
@@ -194,14 +148,7 @@
         </main>
     </div>
     
-    <footer id="textColor">
-        <p>&copy; 2026 AI Warranty And Purchase Manager. All rights reserved.</p>
-        <div class="social-icons">
-            <a href="https://www.facebook.com" target="_blank"><img src="../images/facebook.png" alt="Facebook-Image" width="30px" height="30px"></a>
-            <a href="https://www.twitter.com" target="_blank"><img src="../images/twitter.png" alt="Twitter-Image" width="30px" height="30px"></a>
-            <a href="https://www.instagram.com" target="_blank"><img src="../images/instagram.png" alt="Instagram-Image" width="40px" height="30px"></a>
-            <a href="https://www.youtube.com" target="_blank"><img src="../images/youtube.png" alt="YouTube-Image" width="30px" height="30px"></a>
-        </div>
-    </footer>
+    <div id="footer-container"></div>
+    <script src="../../index.js" defer></script>
 </body>
 </html>
