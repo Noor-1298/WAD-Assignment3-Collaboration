@@ -16,7 +16,7 @@ window.addEventListener("load", function () {
     // =====================================
     function setBackground(e) {
         if (e.type == "focus") {
-            e.target.style.backgroundColor = "#FFE393";
+            e.target.style.backgroundColor = "#5e324e";
         }
         else if (e.type == "blur") {
             e.target.style.backgroundColor = "white";
