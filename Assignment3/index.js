@@ -2,7 +2,7 @@ function createHeader(){
         const header = document.createElement("header");
         header.className = "top-header";
         const brand = document.createElement("a");
-        brand.href= "../html/Home.html";
+        brand.href= "../html/index.html";
         brand.className = "brand";
         
         //logo
