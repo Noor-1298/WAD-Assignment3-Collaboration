@@ -1,0 +1,18 @@
+.menu-button{
+    display: none;
+    cursor: pointer;
+    font-size: 24px;
+    padding: 8px;
+}
+@media(max-width: 786px){
+    .menu-button{
+        display: block;
+    }
+    .sidebar nav{
+        display:none;
+        flex-direction: column;
+    }
+    .sidebar nav.active{
+        display:flex;
+    }
+}
