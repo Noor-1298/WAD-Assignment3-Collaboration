@@ -85,30 +85,7 @@ var Buttons = [
     }
 ];
 
-//Social Media Icons
 
-/*var socialLinks = [
-    {
-        href: "https://www.facebook.com",
-        image: "facebook.png",
-        alt: "Facebook-Image",
-    },
-    {
-        href: "https://www.twitter.com",
-        image: "twitter.png",
-        alt: "Twitter-Image",
-    },
-    {
-        href: "https://www.instagram.com",
-        image: "instagram.png",
-        alt: "Instagram-Image",
-    },
-    {
-        href: "https://www.youtube.com",
-        image: "youtube.png",
-        alt: "YouTube-Image",
-    }
-];*/
 
 //==================================================================
 //=========================DOM Manipulation=========================
@@ -207,63 +184,41 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    function createFooter(){
-    const footerContainer=document.getElementById("footer-container");
-    const footer=document.createElement("footer");
-    footer.className="footer";
-    const footerText=document.createElement("p");
-    footerText.textContent= "© 2026 AI Warranty And Purchase Manager. All rights reserved.";
+    function createFooter() {
+        const footerContainer = document.getElementById("footer-container");
+        const footer = document.createElement("footer");
+        footer.className = "footer";
+        const footerText = document.createElement("p");
+        footerText.textContent = "© 2026 AI Warranty And Purchase Manager. All rights reserved.";
 
-    //icons
-    const socialIcons=document.createElement("div");
-    socialIcons.className="social-icons";
+        //icons
+        const socialIcons = document.createElement("div");
+        socialIcons.className = "social-icons";
 
-    const socialLinks=[
-        {name:"Facebook", url: "#", image: "facebook.png"}, 
-        {name:"Twitter", url: "#", image: "twitter.png"}, 
-        {name:"Instagaram", url: "#", image: "instagram.png"}, 
-        {name:"Youtube", url: "#", image: "youtube.png"}
-    ];
-    socialLinks.forEach(function(item){
-        const link=document.createElement("a");
-        link.href=item.url;
-        link.target="_blank";
-        const image= document.createElement("img");
-        image.src="../../assets/images/" + item.image;
-        image.alt=item.name;
-        image.width = 30;
-        image.height = 30;
-        link.appendChild(image);
-        socialIcons.appendChild(link);
-    });
-    footer.appendChild(footerText);
-    footer.appendChild(socialIcons);
-    
-    footerContainer.appendChild(footer);
-}
-createFooter();
-    /*//====================Generating Social Media Links=====================
-    var container2 = document.getElementById("socialIcons");
+        const socialLinks = [
+            { name: "Facebook", url: "#", image: "facebook.png" },
+            { name: "Twitter", url: "#", image: "twitter.png" },
+            { name: "Instagaram", url: "#", image: "instagram.png" },
+            { name: "Youtube", url: "#", image: "youtube.png" }
+        ];
+        socialLinks.forEach(function (item) {
+            const link = document.createElement("a");
+            link.href = item.url;
+            link.target = "_blank";
+            const image = document.createElement("img");
+            image.src = "../../assets/images/" + item.image;
+            image.alt = item.name;
+            image.width = 30;
+            image.height = 30;
+            link.appendChild(image);
+            socialIcons.appendChild(link);
+        });
+        footer.appendChild(footerText);
+        footer.appendChild(socialIcons);
 
-    socialLinks.forEach(function (social) {
-
-        // Creating anchor
-        var a = document.createElement("a");
-        a.href = social.href;
-        a.target = "_blank";
-
-        // Creating image
-        var img = document.createElement("img");
-        img.src = "../../assets/images/" + social.image;
-        img.alt = social.alt;
-
-        // Adding image inside anchor
-        a.appendChild(img);
-
-        // Adding anchor inside main container
-        container2.appendChild(a);
-
-    });*/
+        footerContainer.appendChild(footer);
+    }
+    createFooter();
 
 
     // Check images AFTER creating all feature cards
