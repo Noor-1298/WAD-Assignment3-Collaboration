@@ -87,7 +87,7 @@ var Buttons = [
 
 //Social Media Icons
 
-var socialLinks = [
+/*var socialLinks = [
     {
         href: "https://www.facebook.com",
         image: "facebook.png",
@@ -108,7 +108,7 @@ var socialLinks = [
         image: "youtube.png",
         alt: "YouTube-Image",
     }
-];
+];*/
 
 //==================================================================
 //=========================DOM Manipulation=========================
@@ -207,7 +207,42 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    //====================Generating Social Media Links=====================
+    function createFooter(){
+    const footerContainer=document.getElementById("footer-container");
+    const footer=document.createElement("footer");
+    footer.className="footer";
+    const footerText=document.createElement("p");
+    footerText.textContent= "© 2026 AI Warranty And Purchase Manager. All rights reserved.";
+
+    //icons
+    const socialIcons=document.createElement("div");
+    socialIcons.className="social-icons";
+
+    const socialLinks=[
+        {name:"Facebook", url: "#", image: "facebook.png"}, 
+        {name:"Twitter", url: "#", image: "twitter.png"}, 
+        {name:"Instagaram", url: "#", image: "instagram.png"}, 
+        {name:"Youtube", url: "#", image: "youtube.png"}
+    ];
+    socialLinks.forEach(function(item){
+        const link=document.createElement("a");
+        link.href=item.url;
+        link.target="_blank";
+        const image= document.createElement("img");
+        image.src="../../assets/images/" + item.image;
+        image.alt=item.name;
+        image.width = 30;
+        image.height = 30;
+        link.appendChild(image);
+        socialIcons.appendChild(link);
+    });
+    footer.appendChild(footerText);
+    footer.appendChild(socialIcons);
+    
+    footerContainer.appendChild(footer);
+}
+createFooter();
+    /*//====================Generating Social Media Links=====================
     var container2 = document.getElementById("socialIcons");
 
     socialLinks.forEach(function (social) {
@@ -228,7 +263,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Adding anchor inside main container
         container2.appendChild(a);
 
-    });
+    });*/
 
 
     // Check images AFTER creating all feature cards
