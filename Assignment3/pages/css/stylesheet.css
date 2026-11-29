@@ -2,15 +2,17 @@
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    
+
 }
 
 a {
     text-decoration: none;
 }
+
 * {
     box-sizing: border-box;
 }
+
 .top-header {
     display: flex;
     flex-wrap: wrap;
@@ -57,6 +59,7 @@ a {
     height: 24px;
     object-fit: contain;
 }
+
 .sidebar-nav a.active {
     background-color: #a8b7cb;
     color: white;
@@ -171,6 +174,41 @@ input:focus-visible {
 .warrenties {
     margin-top: 30px;
 }
+/* Recently Uploaded Documents Controls */
+
+.document-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.document-controls input,
+.document-controls select {
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 6px;
+    font-size: 14px;
+    min-width: 180px;
+    flex: 1;
+}
+/*fiter and sort controls*/
+.warranty-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+}
+.warranty-controls input,
+.warranty-controls select {
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 6px;
+    font-size: 14px;
+    min-width: 180px;
+    flex: 1;
+}
+
 .warrenties table {
     width: 100%;
     border-collapse: collapse;
@@ -237,25 +275,32 @@ footer p {
     line-height: 1.6;
 }
 
-.social-icon {
+.social-icons {
     display: flex;
     justify-content: center;
     text-align: center;
-    flex-wrap: warp;
+    flex-wrap: wrap;
     gap: 12px;
 }
 
-.social-icon a {
+.social-icons a {
     display: flex;
     justify-content: center;
-    text-align: center;
+    align-items: center;
 }
 
-.social-icon image {
+.social-icons img {
     display: block;
-    max-width: 100%;
-    height: auto;
+    width: 30px;
+    height: 30px;
+    max-width: 30px;
     object-fit: contain;
+}
+.success-message {
+    margin-top: 12px;
+    min-height: 35px;
+    font-size: 14px;
+    font-weight: 500;
 }
 
 .upload-section {
@@ -471,19 +516,32 @@ footer p {
     footer {
         flex-direction: row;
         justify-content: space-between;
-        gap: 20px;
-        padding: 20px 24px;
-        text-align: left;
+        align-items: center;
+        gap: 24px;
+        padding: 22px 32px;
     }
 
     footer p {
         font-size: 14px;
     }
 
-    .social-icon {
-        gap: 14px;
-        flex-shrink: 0;
-    }
+   .social-icons {
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.social-icons a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.social-icons img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
 
     .extraction-fields {
         grid-template-columns: 1fr;
@@ -605,7 +663,7 @@ footer p {
         font-size: 15px;
     }
 
-    .social-icon {
+    .social-icons {
         gap: 16px;
     }
 
