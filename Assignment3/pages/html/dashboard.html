@@ -1,141 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../css/stylesheet.css">
     <link rel="stylesheet" href="../css/Colouring.css">
+    <link rel="stylesheet" href="../../index.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
     <script src="../js/dashboard.js"></script>
 </head>
 
 <body id="textColorBody">
-    <header class="top-header">
-        <a href="dashboard.html" class="brand" id="textColor">
-            <img src="../../assets/images/logo image.jpeg" alt="Logo Image" class="logo-image">
-            AI Warrenty and Purchase Manager
-        </a>
-        <form class="search-line" action="#" method="get">
-            <label class="label-for-search" for="search">Search products and documents:</label>
-            <input type="search" id="search" name="search" placeholder="Search for anything">
-            <button type="submit" id="textColor">Search</button>
-        </form>
-        <nav class="user-navbar">
-            <a href="Reminders.html" id="textColor"><img src="../../assets/images/notification.png"
-                    class="nav-icon">Notification</a>
-            <a href="" id="textColor"><img src="../../assets/images/profile.png" class="profile-icon">
-                Profile
-            </a>
-        </nav>
-    </header>
-    <div class="sider-layout">
-        <aside class="sidebar">
-            <nav class="sidebar-nav">
-                <a href="dashboard.html" class="active" id="textColor">Dashboard</a>
-                <a href="My products.html" id="textColor">My Products</a>
-                <a href="uploadDocument.html" id="textColor">Upload Documents</a>
-                <a href="Reminders.html" id="textColor">Reminders</a>
-                <a href="search and filter.html" id="textColor">Search and Filtters</a>
-                <a href="#" id="textColor">Profile</a>
-                <a href="SignUp.html" id="textColor">Log out</a>
-            </nav>
+        <div id="header-container"></div>
 
-        </aside>
-        <main class="main-content" id="textColorBody">
-            <h2>welcome to your Dashboard</h2>
-            <p>Here an overview of your products and warrenties!</p>
-            <section class="cards" id="summary-card">
+        <div class="layout">
+            <div id="sidebar-container"></div>
+            <main class="main-content" id="textColorBody">
+                <h2>welcome to your Dashboard</h2>
+                <p>Here an overview of your products and warrenties!</p>
+                <section class="cards" id="summary-card">
 
 
-            </section>
-            <section class="warrenties">
-                <h3>Recently Uploaded Documents</h3>
-                <!-- Filter and Sort Controls -->
-                <div class="document-controls">
-                    <!-- Search by Product Name -->
-                    <input type="search" id="documentSearch" placeholder="Search document name...">
-                    <select id="documentType">
-                        <option value="All">All Document Types</option>
-                        <option value="Receipts">Receipts</option>
-                        <option value="Invoices">Invoices</option>
-                        <option value="Warranty Card">Warrenty Cards</option>
-                    </select>
-                    <!-- Sorting -->
-                    <select id="documentSort">
-                        <option value="default">Default Order</option>
-                        <option value="name-asc"> Name (A-Z)</option>
-                        <option value="name-desc"> Name (Z-A)</option>
-                    </select>
+                </section>
+                <section class="warrenties">
+                    <h3>Recently Uploaded Documents</h3>
+                    <!-- Filter and Sort Controls -->
+                    <div class="document-controls">
+                        <!-- Search by Product Name -->
+                        <input type="search" id="documentSearch" placeholder="Search document name...">
+                        <select id="documentType">
+                            <option value="All">All Document Types</option>
+                            <option value="Receipt">Receipts</option>
+                            <option value="Invoice">Invoices</option>
+                            <option value="Warranty Card">Warrenty Cards</option>
+                        </select>
+                        <!-- Sorting -->
+                        <select id="documentSort">
+                            <option value="default">Default Order</option>
+                            <option value="name-asc"> Name (A-Z)</option>
+                            <option value="name-desc"> Name (Z-A)</option>
+                            <option value="type-asc">Type (A-Z)</option>
+                        </select>
+                    </div>
+                    <p id="selected-summary">Selected Documents: 0</p>
+
+                    <div class="table-box">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Document</th>
+                                    <th>Type</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-documents">
+
+
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <section class="warrenties">
+                    <h3>Upcoming Warrenty expiration</h3>
+                    <!-- Filter and Sort Controls -->
+                    <div class="warranty-controls">
+                        <!-- Search by Product Name -->
+                        <input type="search" id="warrantySearch" placeholder="Search product name...">
+                        <select id="warrantyStatus">
+                            <option value="All">All Statues</option>
+                            <option value="Active">Active</option>
+                            <option value="Expiring Soon">Expiring Soon</option>
+                            <option value="Expired">Expired</option>
+                        </select>
+                        <!-- Sorting -->
+                        <select id="warrantySort">
+                            <option value="default">Default Order</option>
+                            <option value="name-asc">Product Name (A-Z)</option>
+                            <option value="expiry-asc">Expiry (Earliest First)</option>
+                            <option value="expiry-desc">Expiry (Latest First)</option>
+                        </select>
+                    </div>
+                    <div class="table-box">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Purchase Date</th>
+                                    <th>Warrenty Expiring </th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="upcoming-warranties">
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <div class="dashboardbuttons">
+                    <a href="UploadDocuments.html">UploadDocument</a>
+                    <a href="My products.html">View all products</a>
                 </div>
-
-                <div class="table-box">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Document</th>
-                                <th>Type</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="recent-documents">
-
-
-                        </tbody>
-                    </table>
-
-                </div>
-
-            </section>
-
-            <section class="warrenties">
-                <h3>Upcoming Warrenty expiration</h3>
-                <!-- Filter and Sort Controls -->
-                <div class="warranty-controls">
-                    <!-- Search by Product Name -->
-                    <input type="search" id="warrantySearch" placeholder="Search product name...">
-                    <select id="warrantyStatus">
-                        <option value="All">All Statues</option>
-                        <option value="Active">Active</option>
-                        <option value="Expiring Soon">Expiring Soon</option>
-                        <option value="Expired">Expired</option>
-                    </select>
-                    <!-- Sorting -->
-                    <select id="warrantySort">
-                        <option value="default">Default Order</option>
-                        <option value="name-asc">Product Name (A-Z)</option>
-                        <option value="expiry-asc">Expiry (Earliest First)</option>
-                        <option value="expiry-desc">Expiry (Latest First)</option>
-                    </select>
-                </div>
-                <div class="table-box">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Product</th>
-                                <th>Purchase Date</th>
-                                <th>Warrenty Expiring </th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="upcoming-warranties">
-
-
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-            <div class="dashboardbuttons">
-                <a href="UploadDocuments.html">UploadDocument</a>
-                <a href="My products.html">View all products</a>
-            </div>
-        </main>
-    </div>
-    <footer id="textColor">
-        <p>&copy; 2026 AI Warranty And Purchase Manager. All rights reserved.</p>
-        <div class="social-icons" id="socialIcons">
-
+            </main>
         </div>
-    </footer>
+        
+        <div id="footer-container"></div>
+    <script src="../../index.js" defer></script>
 
 </body>
 
