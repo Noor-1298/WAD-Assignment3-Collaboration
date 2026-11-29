@@ -92,13 +92,13 @@ Assignment3/
 
 - **Mahnoor:** Worked on dynamic rendering of product information using JavaScript arrays and DOM manipulation. Implemented the shared responsive navigation bar with an interactive hamburger menu. Implemented lazy loading for website images using custom `data-src` attributes and scroll/resize events.
 - **Asma:** Worked on dynamic rendering of feature cards, work details cards, navigation and authorization links in `index.html`, and input fields in `SignUp.html` using JavaScript arrays and DOM manipulation.
-- **Saira:**
+- **Saira:** Implemented dynamic rendering of dashboard summary cards and reminder information using JavaScript arrays, objects, and DOM manipulation. Used JavaScript to create and display elements dynamically, update card information, and organize website content without hardcoding all elements in HTML.
 
 **ii. Navigation Menu and Shared Components**
 
 - **Mahnoor:** Designed and developed the centralized dynamic navbar and footer using JavaScript. Implemented the responsive hamburger menu with JavaScript event listeners and CSS classes to show and hide navigation links on mobile screens. Also provided the reusable component for integration across all website pages.
 - **Asma:**
-- **Saira:**
+- **Saira:** Integrated the centralized navigation bar and footer into the website pages and worked on maintaining consistent navigation across different pages. Updated HTML files to load the shared JavaScript functionality and ensured that page-specific content remained compatible with the reusable components.
 
 **iii. Lazy Loading**
 
@@ -110,19 +110,20 @@ Assignment3/
    **Mahnoor:** Implemented product search and filtering functionality using JavaScript .filter() and arrow functions. Added search and category-based filtering to dynamically display matching products and show a message when no products are found. 
 - **Asma:** Implemented data filtering (`.filter()`), data sorting (`.sort()`), and event delegation with summary calculation (`.find()` and `.reduce()`) on `Reminders.html` in `Reminders.js`.
 
-  - Data filtering was implemented using a search input.
+  **Saira:**- Data filtering was implemented using a search input.
+  Implemented JavaScript functionality for the Reminders page using arrays of objects and DOM manipulation. Worked with array methods such as find(), filter(), sort(), and reduce() to manage reminder data, organize reminders, and calculate selected reminder information.
  
  
 **ii.**
 - **Mahnoor:** Implemented product sorting functionality using .sort() with custom comparator functions, allowing users to arrange products according to different criteria.
 - **Asma:** - Data sorting was implemented in three ways: earliest, latest, and A–Z.
-- **Saira:**
+- **Saira:** **Saira:** Implemented sorting functionality on the Reminders page using JavaScript. Users can sort reminders by earliest date, latest date, and alphabetical order. 
 
 **iii.**
 - **Mahnoor:** Implemented event delegation to handle product interactions through a parent container. Used .find() to locate selected products from the array and .reduce() to calculate and display summary information dynamically.
 - **Asma:** - For event delegation, a counter was created along with one button on each reminder. When reminders are selected, the counter displays the number of selected reminders, and when a reminder is deselected, the counter decreases.
 
-- **Saira:**
+- **Saira:**Saira: Implemented event delegation for reminder selection and on dashboard page using event listeners and DOM traversal. Added selection buttons to reminder cards and implemented a dynamic counter that updates when reminders are selected or deselected. Used JavaScript to calculate and display the total number of selected reminders.
 
 ### Part 3 – Form Validation
 
@@ -130,7 +131,7 @@ This part was completed individually by each group member. Every member created 
 
 - **Mahnoor (004):** Created a Hunter Registration Form inspired by Solo Leveling, featuring hunter details, levels, ranks, classes, and guild information.
 - **Asma Waseem (009):** Created a responsive personal information form using HTML, CSS, and JavaScript. The form collects seven types of information about the user: name, email, age, phone number, gender, city, and interests. Two regular expressions were used to validate email addresses and Pakistani phone numbers. JavaScript event listeners and DOM manipulation were used to validate inputs and display error messages, while CSS media queries make the form responsive on different screen sizes.
-- **Syeda Saira Shah (xyz):**
+- **Syeda Saira Shah (030):**Created a domain-relevant form using HTML, CSS, and JavaScript. Implemented client-side form validation using JavaScript event listeners, conditional checks, and DOM manipulation to validate user input and display appropriate error messages. Designed the form styling using CSS and ensured the form provides clear feedback to users when input is invalid or required fields are missing.
 
 ### Part 4 – Project Organization and Deployment
 
