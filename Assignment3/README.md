@@ -111,17 +111,17 @@ Assignment3/
 - **Asma:** Implemented data filtering (`.filter()`), data sorting (`.sort()`), and event delegation with summary calculation (`.find()` and `.reduce()`) on `Reminders.html` in `Reminders.js`.
 
   - Data filtering was implemented using a search input.
-  - Data sorting was implemented in three ways: earliest, latest, and A–Z.
-  - For event delegation, a counter was created along with one button on each reminder. When reminders are selected, the counter displays the number of selected reminders, and when a reminder is deselected, the counter decreases.
-
+ 
+ 
 **ii.**
 - **Mahnoor:**
-- **Asma:**
+- **Asma:** - Data sorting was implemented in three ways: earliest, latest, and A–Z.
 - **Saira:**
 
 **iii.**
 - **Mahnoor:**
-- **Asma:**
+- **Asma:** - For event delegation, a counter was created along with one button on each reminder. When reminders are selected, the counter displays the number of selected reminders, and when a reminder is deselected, the counter decreases.
+
 - **Saira:**
 
 ### Part 3 – Form Validation
