@@ -4,43 +4,17 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../css/stylesheet.css">
     <link rel="stylesheet" href="../css/Colouring.css">
+    <link rel="stylesheet" href="../../index.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
     <script src="../js/dashboard.js"></script>
 </head>
 
 <body id="textColorBody">
-    <header class="top-header">
-        <a href="dashboard.html" class="brand" id="textColor">
-            <img src="../../assets/images/logo image.jpeg" alt="Logo Image" class="logo-image">
-            AI Warrenty and Purchase Manager
-        </a>
-        <form class="search-line" action="#" method="get">
-            <label class="label-for-search" for="search">Search products and documents:</label>
-            <input type="search" id="search" name="search" placeholder="Search for anything">
-            <button type="submit" id="textColor">Search</button>
-        </form>
-        <nav class="user-navbar">
-            <a href="Reminders.html" id="textColor"><img src="../../assets/images/notification.png"
-                    class="nav-icon">Notification</a>
-            <a href="" id="textColor"><img src="../../assets/images/profile.png" class="profile-icon">
-                Profile
-            </a>
-        </nav>
-    </header>
-    <div class="sider-layout">
-        <aside class="sidebar">
-            <nav class="sidebar-nav">
-                <a href="dashboard.html" class="active" id="textColor">Dashboard</a>
-                <a href="My products.html" id="textColor">My Products</a>
-                <a href="uploadDocument.html" id="textColor">Upload Documents</a>
-                <a href="Reminders.html" id="textColor">Reminders</a>
-                <a href="search and filter.html" id="textColor">Search and Filtters</a>
-                <a href="#" id="textColor">Profile</a>
-                <a href="SignUp.html" id="textColor">Log out</a>
-            </nav>
+    <div id="header-container"></div>
 
-        </aside>
+    <div class="layout">
+        <div id="sidebar-container"></div>
         <main class="main-content" id="textColorBody">
             <h2>welcome to your Dashboard</h2>
             <p>Here an overview of your products and warrenties!</p>
@@ -130,13 +104,8 @@
             </div>
         </main>
     </div>
-    <footer id="textColor">
-        <p>&copy; 2026 AI Warranty And Purchase Manager. All rights reserved.</p>
-        <div class="social-icons" id="socialIcons">
-
-        </div>
-    </footer>
-
+     <div id="footer-container"></div>
+    <script src="../../index.js" defer></script>
 </body>
 
 </html>
