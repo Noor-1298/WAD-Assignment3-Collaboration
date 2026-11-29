@@ -39,6 +39,9 @@ document.addEventListener("DOMContentLoaded", function () {
         summaryContainer.appendChild(article);
 
     });
+});
+document.addEventListener("DOMContentLoaded", function () {
+
 
     //summary cards
     let recentDocuments = [
@@ -79,6 +82,15 @@ document.addEventListener("DOMContentLoaded", function () {
             viewLink.href = "My products.html";
 
             actionCell.appendChild(viewLink);
+            // Select Button
+            let selectButton = document.createElement("button");
+
+            selectButton.textContent = "Select";
+
+            // Store document name in data-name
+            selectButton.dataset.name = doc.name;
+
+            actionCell.appendChild(selectButton);
 
             row.appendChild(nameCell);
             row.appendChild(typeCell);
@@ -89,6 +101,9 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
+});
+document.addEventListener("DOMContentLoaded", function () {
+ 
     let documentSearch = document.getElementById("documentSearch");
     let documentType = document.getElementById("documentType");
     let documentSort = document.getElementById("documentSort");
@@ -149,28 +164,9 @@ document.addEventListener("DOMContentLoaded", function () {
     documentType.addEventListener("change", filterAndSortDocuments);
 
     documentSort.addEventListener("change", filterAndSortDocuments);
-
-    recentDocuments.forEach(function (doc) {
-
-        let row = document.createElement("tr");
-        let nameCell = document.createElement("td");
-        nameCell.textContent = doc.name;
-
-        let typeCell = document.createElement("td");
-        typeCell.textContent = doc.type;
-
-        let actionCell = document.createElement("td");
-        let viewLink = document.createElement("a");
-        viewLink.textContent = "View";
-        viewLink.href = "My products.html";
-        actionCell.appendChild(viewLink);
-
-        row.appendChild(nameCell);
-        row.appendChild(typeCell);
-        row.appendChild(actionCell);
-
-        documentContainer.appendChild(row);
-    });
+});
+document.addEventListener("DOMContentLoaded", function () {
+ 
 
     let upcomingWarranties = [
         {
@@ -296,7 +292,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     warrantySort.addEventListener("change", filterAndSortWarranties);
     //=========================Social Media Icons=========================
-
+});
+document.addEventListener("DOMContentLoaded", function () {
+ 
     var socialLinks = [
         {
             href: "https://www.facebook.com",
