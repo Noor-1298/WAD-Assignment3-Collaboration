@@ -78,11 +78,11 @@ Assignment3/
 
 ## Demo URLs
 
-| Roll No. | Name | Role | Vercel URL | GitHub URL |
-|---|---|---|---|---|
-| 04072413004 | Mahnoor | Leader | | |
-| 04072413xyz | Asma Waseem | Member | | |
-| 04072413xyz | Syeda Saira Shah | Member | | |
+| Roll No.    | Name             | Role   | Vercel URL                             | GitHub URL |
+|-------------|------------------|--------|----------------------------------------|----------------------------------------
+| 04072413004 | Mahnoor          | Leader |                                        |                                       |
+| 04072413xyz | Asma Waseem      | Member |                                        |                                       |
+| 04072413xyz | Syeda Saira Shah | Member |                                        |                                       |
 
 ## Contributions
 
@@ -107,19 +107,19 @@ Assignment3/
 ### Part 2
 
 **i. Array Methods and Event Delegation**
-
+   **Mahnoor:** Implemented product search and filtering functionality using JavaScript .filter() and arrow functions. Added search and category-based filtering to dynamically display matching products and show a message when no products are found. 
 - **Asma:** Implemented data filtering (`.filter()`), data sorting (`.sort()`), and event delegation with summary calculation (`.find()` and `.reduce()`) on `Reminders.html` in `Reminders.js`.
 
   - Data filtering was implemented using a search input.
  
  
 **ii.**
-- **Mahnoor:**
+- **Mahnoor:** Implemented product sorting functionality using .sort() with custom comparator functions, allowing users to arrange products according to different criteria.
 - **Asma:** - Data sorting was implemented in three ways: earliest, latest, and A–Z.
 - **Saira:**
 
 **iii.**
-- **Mahnoor:**
+- **Mahnoor:** Implemented event delegation to handle product interactions through a parent container. Used .find() to locate selected products from the array and .reduce() to calculate and display summary information dynamically.
 - **Asma:** - For event delegation, a counter was created along with one button on each reminder. When reminders are selected, the counter displays the number of selected reminders, and when a reminder is deselected, the counter decreases.
 
 - **Saira:**
