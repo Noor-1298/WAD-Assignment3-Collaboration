@@ -1,11 +1,14 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // Reminder data
+
+    //=============================================================
+    //Reminder data
+
     let reminders = [
         {
-            id: 1, //adding ids for part 3 of assignment for event delegation
+            id: 1,
             product: "Laptop",
             expiryDate: "21/10/2026",
-            selected: false //selected property for part3
+            selected: false
         },
         {
             id: 2,
@@ -20,93 +23,51 @@ document.addEventListener("DOMContentLoaded", function () {
             selected: false
         }
     ];
-
+    // Getting HTML elements
     let reminderContainer = document.getElementById("reminder-container");
-
-    //for event delegation in part3
-    //for event delegation in part3
-    reminderContainer.addEventListener("click", function (event) {
-
-        if (event.target.dataset.action === "select") {
-
-            let clickedId = Number(event.target.dataset.id);
-
-            let clickedReminder = reminders.find(function (reminder) {
-                return reminder.id === clickedId;
-            });
-            if (clickedReminder) {
-                clickedReminder.selected = !clickedReminder.selected;
-            }
-            console.log(clickedReminder);
-            updateSummary(); //part 3 for .reduce()
-        }
-
-    });
-
-    //=========================Social Media Icons=========================
-
-    var socialLinks = [
-        {
-            href: "https://www.facebook.com",
-            image: "facebook.png",
-            alt: "Facebook-Image",
-        },
-        {
-            href: "https://www.twitter.com",
-            image: "twitter.png",
-            alt: "Twitter-Image",
-        },
-        {
-            href: "https://www.instagram.com",
-            image: "instagram.png",
-            alt: "Instagram-Image",
-        },
-        {
-            href: "https://www.youtube.com",
-            image: "youtube.png",
-            alt: "YouTube-Image",
-        }
-    ];
-
-    var container = document.getElementById("socialIcons");
-
-    socialLinks.forEach(function (social) {
-
-        // Creating anchor
-        var a = document.createElement("a");
-        a.href = social.href;
-        a.target = "_blank";
-
-        // Creating image
-        var img = document.createElement("img");
-        img.src = "../../assets/images/" + social.image;
-        img.alt = social.alt;
-
-        // Adding image inside anchor
-        a.appendChild(img);
-
-        // Adding anchor inside main container
-        container.appendChild(a);
-
-    });
-
-    //=============================================================
-    //===================Search And Filter=========================
-
-    //Search and sort
-    let reminderSearch = document.getElementById("search");
-    let searchForm = document.querySelector(".search-line");
     let sortReminders = document.getElementById("sortReminders");
     let selectedSummary = document.getElementById("selectedSummary");
-    //for .reduce part 3 of assignment
+
+    reminderContainer.addEventListener("click", function (event) {
+        // Find the button that was clicked
+        let button = event.target.closest("button");
+        // Check whether it is a Select Reminder button
+        if (button && button.dataset.action === "select") {
+            // Get reminder ID
+            let clickedId = Number(button.dataset.id);
+            // Find the reminder using find()
+            let clickedReminder = reminders.find(function (reminder) {
+
+                return reminder.id === clickedId;
+            });
+
+            // Toggle selected status
+            if (clickedReminder) {
+
+                clickedReminder.selected = !clickedReminder.selected;
+
+            }
+            console.log(clickedReminder);
+            // Update counter
+            updateSummary();
+            // Update button text and cards
+            updateReminders();
+
+        }
+    });
+    //=============================================================
+    // SELECTED SUMMARY  REDUCE
+    //=============================================================
+
     function updateSummary() {
 
         let totalSelected = reminders.reduce(function (total, reminder) {
 
             if (reminder.selected === true) {
-                return total + 1;
-            }
 
+                return total + 1;
+
+            }
             return total;
 
         }, 0);
@@ -114,33 +75,34 @@ document.addEventListener("DOMContentLoaded", function () {
         selectedSummary.textContent = "Selected Reminders: " + totalSelected;
 
     }
+
+
+    //=============================================================
+    //                     CONVERT DATE
+    //=============================================================
+
     function convertDate(date) {
+
         let parts = date.split("/");
-        return new Date(parts[2], parts[1] - 1, parts[0]).getTime()
+
+        return new Date(
+            parts[2],
+            parts[1] - 1,
+            parts[0]
+        ).getTime();
     }
-
+    //=============================================================
+    // sort reminders
     function updateReminders() {
-
-        // Get search input
-        let searchValue = reminderSearch.value.toLowerCase();
-
-        // FILTERING
-        let filteredReminders = reminders.filter(
-            reminder => reminder.product.toLowerCase().includes(searchValue)
-        );
-
-        // SORTING
-        let sortedReminders = [...filteredReminders];
-
+        // Create a copy of the original reminders
+        let sortedReminders = [...reminders];
+        // Get selected sorting option
         let sortValue = sortReminders.value;
+        //=========================================================
+        //early expire
+        //=========================================================
 
-        if (sortValue === "default") {
-
-            // Original order is maintained
-
-        }
-
-        else if (sortValue === "earliest") {
+        if (sortValue === "earliest") {
 
             sortedReminders.sort(function (a, b) {
 
@@ -150,6 +112,9 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
         }
+        //=========================================================
+        //                     LATEST EXPIRY
+        //=========================================================
 
         else if (sortValue === "latest") {
 
@@ -161,6 +126,9 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
         }
+        //=========================================================
+        //                     ALPHABETICAL
+        //=========================================================
 
         else if (sortValue === "alphabetical") {
 
@@ -171,76 +139,68 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
         }
-
-        // DISPLAY REMINDERS
-
-        reminderContainer.innerHTML = "";
-
+        //=========================================================
+        //  display reminderssss
+        //=========================================================
+        // Remove previously displayed cards manually
+        while (reminderContainer.firstChild) {
+            reminderContainer.removeChild(
+                reminderContainer.firstChild
+            );
+        }
+        // Check whether reminders exist
         if (sortedReminders.length === 0) {
 
             reminderContainer.textContent = "No reminders found.";
-
         }
-
+        // Display reminder cards
         else {
-
             sortedReminders.forEach(function (reminder) {
-
+                // Creating article
                 let article = document.createElement("article");
-
                 article.className = "card-for-reminder";
-
+                // Creating heading
                 let heading = document.createElement("h3");
-
                 heading.textContent = reminder.product;
-
+                // Creating paragraph
                 let paragraph = document.createElement("p");
-
                 paragraph.textContent =
                     "Expiration Date: " + reminder.expiryDate;
-
-                // Creating button for part 3 of assignment
+                // Creating select button
                 let button = document.createElement("button");
-                button.textContent = reminder.selected ? "Deselect Reminder" : "Select Reminder";
+
+                if (reminder.selected === true) {
+
+                    button.textContent = "Deselect Reminder";
+                }
+                else {
+                    button.textContent = "Select Reminder";
+                }
                 button.dataset.id = reminder.id;
                 button.dataset.action = "select";
-
+                // Adding elements inside article
                 article.appendChild(heading);
 
                 article.appendChild(paragraph);
 
                 article.appendChild(button);
 
+
+                // Adding article inside reminder container
                 reminderContainer.appendChild(article);
 
             });
-
         }
-
     }
-
-    // Display products initially
+    //=============================================================
+    // this is for initial display
+    //=============================================================
     updateReminders();
     updateSummary();
-    // Search event
-    reminderSearch.addEventListener("input", function () {
-
-        updateReminders();
-
-    });
-
-    // Sorting event
+    //=============================================================
+    //  Sorting event
+    //=============================================================
     sortReminders.addEventListener("change", function () {
-
-        updateReminders();
         updateReminders();
     });
-
-    // Prevent form submission
-    searchForm.addEventListener("submit", function (event) {
-
-        event.preventDefault();
-
-    });
-
 });
