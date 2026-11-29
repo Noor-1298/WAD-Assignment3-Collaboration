@@ -3,16 +3,18 @@
 
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/Colouring.css">
     <link rel="stylesheet" href="../css/stylesheet.css">
-    <link rel="stylesheet" href="../CSS/Colouring.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UploadDocument</title>
+
+    <script src="../js/UploadDocuments.js"></script>
 </head>
 
 <body id="textColorBody">
-    <header class="top-header" >
+    <header class="top-header">
         <a href="dashboard.html" class="brand">
-            <img src="../images/logo image.jpeg" alt="Logo Image" class="logo-image" id="textColor">
+            <img src="../../assets/images/logo image.jpeg" alt="Logo Image" class="logo-image" id="textColor">
             <span id="textColor">AI Warrenty Tracker</span>
         </a>
         <form class="search-line" action="#" method="get" id="textColor">
@@ -21,12 +23,12 @@
             <button type="submit" id="textColor">Search</button>
         </form>
         <nav class="user-navbar">
-            <a href="../images/notification.png" id="textColor">Notification</a>
-            <a href="../images/profile.png" id="textColor">Profile</a>
+            <a href="../../assets/images/notification.png" id="textColor">Notification</a>
+            <a href="../../assets/images/profile.png" id="textColor">Profile</a>
         </nav>
     </header>
     <div class="sider-layout">
-        <aside class="sidebar" >
+        <aside class="sidebar">
             <nav class="sidebar-nav">
                 <a href="dashboard.html" id="textColor">Dashboard</a>
                 <a href="My products.html" id="textColor">My Products</a>
@@ -34,7 +36,7 @@
                 <a href="Reminders.html" id="textColor">Reminders</a>
                 <a href="search and filter.html" id="textColor">Search and Filtters</a>
                 <a href="#" id="textColor">Profile</a>
-                <a href="../HTML/SignUp.html" id="textColor">Log out</a>
+                <a href="SignUp.html" id="textColor">Log out</a>
 
             </nav>
 
@@ -45,7 +47,7 @@
             <p>Upload your receipts, invoices of warrenty cards! lets do it:!</p>
             <section class="upload-section">
                 <h3>Select Your document</h3>
-                <form method="post" action="#" enctype="multipart/form-data">
+                <form id="upload-form"  method="post" action="#" enctype="multipart/form-data">
                     <label for="document">chooose A document:</label>
                     <input type="file" id="document" name="Document" accept=".pdf, .doc, .png, .jpg, .jpeg, .docx"
                         required>
@@ -58,49 +60,9 @@
             <section class="extraction-section">
                 <h3>Extracting Information</h3>
 
-                <form action="#" method="post">
+                <form id="product-form" action="#" method="post">
 
-                    <div class="extraction-fields">
-
-                        <div class="field-group">
-                            <label for="product-name">Product Name</label>
-                            <input type="text" id="product-name" name="product-name">
-                        </div>
-
-                        <div class="field-group">
-                            <label for="price">Price</label>
-                            <input type="number" id="price" name="price" min="0" step="10">
-                        </div>
-
-                        <div class="field-group">
-                            <label for="model">Brand / Model</label>
-                            <input type="text" id="model" name="brand-model">
-                        </div>
-
-                        <div class="field-group">
-                            <label for="seller-name">Seller Name</label>
-                            <input type="text" id="seller-name" name="seller-name">
-                        </div>
-
-                        <div class="field-group">
-                            <label for="product-id">Product ID</label>
-                            <input type="text" id="product-id" name="product-id">
-                        </div>
-
-                        <div class="field-group">
-                            <label for="warranty-period">Warranty Period</label>
-                            <input type="text" id="warranty-period" name="warranty-period" placeholder="e.g. 2 years">
-                        </div>
-
-                        <div class="field-group">
-                            <label for="purchase-date">Purchase Date</label>
-                            <input type="date" id="purchase-date" name="purchase-date">
-                        </div>
-
-                        <div class="field-group">
-                            <label for="expiry-date">Warranty Expiration Date</label>
-                            <input type="date" id="expiry-date" name="expiry-date">
-                        </div>
+                    <div class="extraction-fields" id="extraction-field">
 
                     </div>
 
@@ -111,22 +73,32 @@
                             View Document
                         </button>
                     </div>
+                    
+                     <p id="save-message" class="success-message"></p>
 
                 </form>
+            </section>
+            <section class="uploaded-documents">
+                <h3>Uploaded Documents</h3>
+
+                <div id="uploaded-document-list">
+
+                </div>
             </section>
         </main>
     </div>
     <footer id="textColor">
         <p>&copy; 2026 AI Warranty And Purchase Manager. All rights reserved.</p>
-        <div class="social-icons">
-            <a href="https://www.facebook.com" target="_blank"><img src="../images/facebook.png" alt="Facebook-Image"
-                    width="30px" height="30px"></a>
-            <a href="https://www.twitter.com" target="_blank"><img src="../images/twitter.png" alt="Twitter-Image"
-                    width="30px" height="30px"></a>
-            <a href="https://www.instagram.com" target="_blank"><img src="../images/instagram.png" alt="Instagram-Image"
-                    width="40px" height="30px"></a>
-            <a href="https://www.youtube.com" target="_blank"><img src="../images/youtube.png" alt="YouTube-Image"
-                    width="30px" height="30px"></a>
+        <div class="social-icons" id="socialIcons">
+            <!-- <a href="https://www.facebook.com" target="_blank"><img src="../../assets/images/facebook.png"
+                    alt="Facebook-Image" width="30px" height="30px"></a>
+            <a href="https://www.twitter.com" target="_blank"><img src="../../assets/images/twitter.png"
+                    alt="Twitter-Image" width="30px" height="30px"></a>
+            <a href="https://www.instagram.com" target="_blank"><img src="../../assets/images/instagram.png"
+                    alt="Instagram-Image" width="40px" height="30px"></a>
+            <a href="https://www.youtube.com" target="_blank"><img src="../../assets/images/youtube.png"
+                    alt="YouTube-Image" width="30px" height="30px"></a>
+         -->
         </div>
     </footer>
 
